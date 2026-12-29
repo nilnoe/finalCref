@@ -38,6 +38,13 @@ export default defineConfig({
           { text: 'scanf', link: '/stdio/io_format_in' },
           { text: 'fscanf', link: '/stdio/io_format_in' },
           { text: 'sscanf', link: '/stdio/io_format_in' },
+
+          { text: 'fopen', link: '/stdio/io_file_access' },
+          { text: 'freopen', link: '/stdio/io_file_access' },
+          { text: 'fclose', link: '/stdio/io_file_access' },
+          { text: 'fflush', link: '/stdio/io_file_access' },
+          { text: 'setbuf', link: '/stdio/io_file_access' },
+          { text: 'setvbuf', link: '/stdio/io_file_access' },
         ]
       },
       {
