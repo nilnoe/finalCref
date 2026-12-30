@@ -64,6 +64,11 @@ export default defineConfig({
           { text: 'fseek', link: '/stdio/io_file_pos' },
           { text: 'ftell', link: '/stdio/io_file_pos' },
           { text: 'rewind', link: '/stdio/io_file_pos' },
+
+          { text: 'feof', link: '/stdio/io_error' },
+          { text: 'ferror', link: '/stdio/io_error' },
+          { text: 'clearerr', link: '/stdio/io_error' },
+          { text: 'perror', link: '/stdio/io_error' },
         ]
       },
       {
