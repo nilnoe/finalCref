@@ -56,6 +56,14 @@ export default defineConfig({
           { text: 'putchar', link: '/stdio/io_char' },
           { text: 'putc', link: '/stdio/io_char' },
           { text: 'ungetc', link: '/stdio/io_char' },
+
+          { text: 'fgets', link: '/stdio/io_line' },
+          { text: 'fputs', link: '/stdio/io_line' },
+          { text: 'puts', link: '/stdio/io_line' },
+
+          { text: 'fseek', link: '/stdio/io_file_pos' },
+          { text: 'ftell', link: '/stdio/io_file_pos' },
+          { text: 'rewind', link: '/stdio/io_file_pos' },
         ]
       },
       {
