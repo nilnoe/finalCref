@@ -48,6 +48,14 @@ export default defineConfig({
 
           { text: 'fread', link: '/stdio/io_block' },
           { text: 'fwrite', link: '/stdio/io_block' },
+
+          { text: 'fgetc', link: '/stdio/io_char' },
+          { text: 'getchar', link: '/stdio/io_char' },
+          { text: 'getc', link: '/stdio/io_char' },
+          { text: 'fputc', link: '/stdio/io_char' },
+          { text: 'putchar', link: '/stdio/io_char' },
+          { text: 'putc', link: '/stdio/io_char' },
+          { text: 'ungetc', link: '/stdio/io_char' },
         ]
       },
       {
