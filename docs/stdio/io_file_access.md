@@ -1,5 +1,5 @@
-# fopen, freopen, fclose, fflush, setbuf, setvbuf
-> tips: 设置流的缓冲区可以减少系统调用, 但默认缓冲区已经足够
+# fopen, freopen, fclose, fflush, setbuf, setvbuf <Badge type="info" text="ISO C"/>
+> tips: 设置流的缓冲区可以减少系统调用, 但默认缓冲区已经足够; 更推荐使用`setvbuf`
 ::: info overview:
 - `fopen` 打开由 `filename` 指定的文件, 并返回指向与该文件关联的文件流的指针
 - `freopen` 让已有的流`stream`改为指向另一个文件
@@ -8,6 +8,10 @@
 - `setbuf` 设置流的缓冲区或关闭缓冲
 - `setvbuf` 根据参数 `mode` 指定的方式, 更改给定文件流 `stream` 的缓冲模式
 :::
+
+## Header file
+Defined in header `<stdio.h>`
+
 ## Syntax
 since `c99`:
 ```c
@@ -47,7 +51,7 @@ int setvbuf( FILE* restrict stream, char* restrict buffer, int mode, size_t size
 |`size_t`|`size`|缓冲区的大小|
 
 `int mode`所采用的缓冲模式可取以下值之一:
-|||
+|Flags|Description|
 |---|---|
 |_IOFBF|全缓冲(full buffering)|
 |_IOLBF|行缓冲(line buffering)|
@@ -89,3 +93,34 @@ int setvbuf( FILE* restrict stream, char* restrict buffer, int mode, size_t size
 - setvbuf: 如果 `buffer` 为空指针, 则将内部缓冲区的大小调整为 `size`,
 如果 `buffer` 不为空指针, 则指示该流使用由用户提供的,
 起始地址为 `buffer` 且大小为 `size` 的缓冲区
+
+## Examples
+```c
+// io_file_access.c
+#include <stdio.h>
+
+int main(void) {
+    printf("this print in the console\n");
+    FILE *fp = freopen("./log.txt", "w+", stdout); // `freopen`常用于重定向标准输出
+    for (int i = 0; i < 5; ++i) {
+        printf("number: %d\n", i);
+    }
+    printf("this append in the log.txt\n");
+    // you can't do this:
+    fclose(fp); // it closes `stdout`
+    printf("nothing happens\n"); // undefined behavior
+}
+
+```
+#### Run:
+```console
+$ ./io_file_access
+this print in the console
+$ cat log.txt
+number: 0
+number: 1
+number: 2
+number: 3
+number: 4
+this append in the log.txt
+```

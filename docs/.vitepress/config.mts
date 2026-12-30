@@ -45,6 +45,9 @@ export default defineConfig({
           { text: 'fflush', link: '/stdio/io_file_access' },
           { text: 'setbuf', link: '/stdio/io_file_access' },
           { text: 'setvbuf', link: '/stdio/io_file_access' },
+
+          { text: 'fread', link: '/stdio/io_block' },
+          { text: 'fwrite', link: '/stdio/io_block' },
         ]
       },
       {
