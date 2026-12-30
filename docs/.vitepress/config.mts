@@ -69,6 +69,10 @@ export default defineConfig({
           { text: 'ferror', link: '/stdio/io_error' },
           { text: 'clearerr', link: '/stdio/io_error' },
           { text: 'perror', link: '/stdio/io_error' },
+
+          { text: 'remove', link: '/stdio/io_file_manage' },
+          { text: 'rename', link: '/stdio/io_file_manage' },
+          { text: 'tmpfile', link: '/stdio/io_file_manage' },
         ]
       },
       {
